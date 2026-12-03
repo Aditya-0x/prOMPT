@@ -1,0 +1,296 @@
+{
+  "pbtResults": {
+    "6. Write property tests for shared schemas": {
+      "status": "passed",
+      "lastRunTimestamp": 1796279730657
+    }
+  },
+  "executionHistory": {
+    "2. Create tsconfig.base.json": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529002
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278565768
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278594952
+      }
+    ],
+    "3. Create .env.example and .gitignore": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529168
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278565851
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278595071
+      }
+    ],
+    "4. Create packages/shared/package.json and tsconfig.json": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529255
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278599155
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278637826
+      }
+    ],
+    "5. Write packages/shared/src/schemas.ts and src/index.ts": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529345
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278643502
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278682973
+      }
+    ],
+    "6. Write property tests for shared schemas": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529451
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278688198
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796279748798
+      }
+    ],
+    "7. Create apps/api/package.json and tsconfig.json": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529588
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278688333
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796279748968
+      }
+    ],
+    "8. Write apps/api/src/routes/health.ts and src/middleware/errorHandler.ts": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529698
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796279758049
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796280319778
+      }
+    ],
+    "9. Write apps/api/src/index.ts (bootstrap + wiring)": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529788
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796280324730
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796280484054
+      }
+    ],
+    "10. Write integration tests for the health endpoint": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529866
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796280490272
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281030043
+      }
+    ],
+    "11. Create apps/web/package.json, tsconfig.json, vite.config.ts, index.html": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278529929
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796280490319
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796280870666
+      }
+    ],
+    "12. Write apps/web/src files (main.tsx, App.tsx, index.css)": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530013
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281036410
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281087776
+      }
+    ],
+    "13. Write example-based component tests for App": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530081
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281096899
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281816303
+      }
+    ],
+    "14. Run npm install from the repository root": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530154
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281096943
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281816379
+      }
+    ],
+    "15. Run npm run typecheck from the repository root": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530233
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281824577
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281866634
+      }
+    ],
+    "16. Run npm test from the repository root": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530311
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281873340
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281917515
+      }
+    ],
+    "17. Verify server and dev-server startup": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530385
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796281923657
+      }
+    ],
+    "18. Final checkpoint — ensure all tests pass": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278530456
+      }
+    ],
+    "1. Create root package.json with workspaces and scripts": [
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278535163
+      },
+      {
+        "executionId": "b8c0615b-3998-4c96-aea3-fb5b8ed1e13e",
+        "chatSessionId": "sess_7e5cdea9-bdcf-42d5-afb1-7d8ada228283",
+        "timestamp": 1796278560770
+      }
+    ]
+  }
+}

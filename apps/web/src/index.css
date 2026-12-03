@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #09090b;
+    color: #f4f4f5;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes repolens-dash-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.react-flow__edge-path.repolens-animated-edge {
+  stroke-dasharray: 6 5;
+  animation: repolens-dash-flow 1.3s linear infinite;
+}
+
+@keyframes repolens-focus-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.75), 0 0 28px rgba(56, 189, 248, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25), 0 0 40px rgba(56, 189, 248, 0.55);
+  }
+}
+
+.repolens-node-pulse {
+  animation: repolens-focus-pulse 1.1s ease-in-out 3;
+}
+
+@keyframes repolens-blast-low-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45), 0 0 18px rgba(52, 211, 153, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25), 0 0 26px rgba(52, 211, 153, 0.32);
+  }
+}
+
+@keyframes repolens-blast-medium-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.55), 0 0 20px rgba(251, 191, 36, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25), 0 0 30px rgba(251, 191, 36, 0.38);
+  }
+}
+
+@keyframes repolens-blast-high-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.65), 0 0 22px rgba(244, 63, 94, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.3), 0 0 34px rgba(244, 63, 94, 0.48);
+  }
+}
+
+.repolens-blast-low {
+  animation: repolens-blast-low-pulse 2.2s ease-in-out infinite;
+}
+
+.repolens-blast-medium {
+  animation: repolens-blast-medium-pulse 2s ease-in-out infinite;
+}
+
+.repolens-blast-high {
+  animation: repolens-blast-high-pulse 1.7s ease-in-out infinite;
+}
+
+.react-flow.dark .react-flow__controls {
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #111114;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.react-flow.dark .react-flow__controls-button {
+  background-color: #111114;
+  border-bottom-color: #27272a;
+  color: #a1a1aa;
+}
+
+.react-flow.dark .react-flow__controls-button:hover {
+  background-color: #18181b;
+  color: #f4f4f5;
+}
+
+.react-flow.dark .react-flow__minimap {
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
