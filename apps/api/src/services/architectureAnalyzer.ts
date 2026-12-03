@@ -1,4 +1,4 @@
-﻿import {
+import {
   ArchitectureMapSchema,
   type ArchitectureMap,
   type UsageMetrics,

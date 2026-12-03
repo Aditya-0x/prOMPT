@@ -20,7 +20,12 @@ function loadWorkspaceEnv(): void {
 loadWorkspaceEnv();
 
 const app = createApp();
-const port = resolvePort(process.env);
-app.listen(port, () => {
-  console.log(`RepoLens API listening on :${port}`);
-});
+
+if (!process.env.VERCEL) {
+  const port = resolvePort(process.env);
+  app.listen(port, () => {
+    console.log(`RepoLens API listening on :${port}`);
+  });
+}
+
+export default app;
