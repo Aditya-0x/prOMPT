@@ -56,7 +56,7 @@ export async function generateArchitectureMap(
   };
 
   // Cache in the session for use by PR analyzer and connection explorer.
-  const stored = sessionStore.setArchitectureMap(session.sessionId, verifiedMap);
+  const stored = await sessionStore.setArchitectureMapAsync(session.sessionId, verifiedMap);
   if (!stored) {
     throw upstream("Failed to store architecture map — session expired");
   }

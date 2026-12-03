@@ -5,6 +5,7 @@ import {
   fetchTarballViaArchive,
   parseLsRemoteHeadOutput,
   parsePrTitleFromHtml,
+  parseSmartHttpUploadPackRefs,
 } from "../githubPublicFallback.js";
 
 describe("parseLsRemoteHeadOutput", () => {
@@ -131,5 +132,29 @@ describe("parsePrTitleFromHtml & fetchPrDataViaPublicGit", () => {
     await expect(
       fetchPrDataViaPublicGit("honojs", "hono", 3900, { runGit }),
     ).rejects.toMatchObject({ status: 404 });
+  });
+});
+
+describe("parseSmartHttpUploadPackRefs", () => {
+  const pkt = (line: string) =>
+    (line.length + 4).toString(16).padStart(4, "0") + line;
+
+  it("parses Smart HTTP pkt-line capabilities and ref hashes into ls-remote format", () => {
+    const raw =
+      pkt("# service=git-upload-pack\n") +
+      "0000" +
+      pkt("9758cb66f47e82328f80ca59974dad0707f9ed48 HEAD\0multi_ack symref=HEAD:refs/heads/main agent=git/github\n") +
+      pkt("9758cb66f47e82328f80ca59974dad0707f9ed48 refs/heads/main\n") +
+      pkt("1111111111111111111111111111111111111111 refs/pull/4998/head\n") +
+      "0000";
+
+    const parsed = parseSmartHttpUploadPackRefs(raw);
+    expect(parsed).toContain("ref: refs/heads/main\tHEAD");
+    expect(parsed).toContain("9758cb66f47e82328f80ca59974dad0707f9ed48\tHEAD");
+    expect(parsed).toContain("1111111111111111111111111111111111111111\trefs/pull/4998/head");
+    expect(parseLsRemoteHeadOutput(parsed, "colinhacks", "zod")).toEqual({
+      defaultBranch: "main",
+      headSha: "9758cb66f47e82328f80ca59974dad0707f9ed48",
+    });
   });
 });

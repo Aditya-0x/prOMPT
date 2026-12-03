@@ -13,8 +13,8 @@ import { sessionStore } from "../store/sessionStore.js";
 
 export const ingestRouter = Router();
 
-function createIngestResponse(result: IngestionResult): IngestResponse {
-  const session = sessionStore.create({
+async function createIngestResponse(result: IngestionResult): Promise<IngestResponse> {
+  const session = await sessionStore.createAsync({
     metadata: result.metadata,
     filesByPath: result.filesByPath,
     corpus: result.corpus,
@@ -48,7 +48,7 @@ ingestRouter.post("/", async (req: Request, res: Response, next: NextFunction) =
       config: gitHubConfigFromEnv(process.env),
     });
 
-    res.status(200).json(createIngestResponse(result));
+    res.status(200).json(await createIngestResponse(result));
   } catch (error) {
     next(error);
   }
@@ -91,7 +91,7 @@ ingestRouter.post("/stream", async (req: Request, res: Response, next: NextFunct
     });
 
     if (!closed) {
-      writeSseEvent(res, "complete", createIngestResponse(result));
+      writeSseEvent(res, "complete", await createIngestResponse(result));
       res.end();
     }
   } catch (error) {

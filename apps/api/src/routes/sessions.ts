@@ -1,4 +1,4 @@
-import { Router, type Request, type Response } from "express";
+import { Router, type NextFunction, type Request, type Response } from "express";
 import {
   FileContentResponseSchema,
   PrDiffFileResponseSchema,
@@ -8,9 +8,9 @@ import { sessionStore, type Session } from "../store/sessionStore.js";
 
 export const sessionsRouter = Router();
 
-function requireSession(req: Request): Session {
+async function requireSession(req: Request): Promise<Session> {
   const sessionId = typeof req.params["sessionId"] === "string" ? req.params["sessionId"] : "";
-  const session = sessionStore.get(sessionId);
+  const session = await sessionStore.getAsync(sessionId);
   if (!session) {
     throw notFound(`Session ${sessionId} not found`);
   }
@@ -36,50 +36,58 @@ function normalizeRepoPath(rawPath: string): string {
   return joined;
 }
 
-sessionsRouter.get("/:sessionId/file", (req: Request, res: Response) => {
-  const session = requireSession(req);
-  const rawPath = typeof req.query.path === "string" ? req.query.path : "";
-  const normalized = normalizeRepoPath(rawPath);
+sessionsRouter.get("/:sessionId/file", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const session = await requireSession(req);
+    const rawPath = typeof req.query.path === "string" ? req.query.path : "";
+    const normalized = normalizeRepoPath(rawPath);
 
-  const file = session.filesByPath.get(normalized);
-  if (!file) {
-    throw notFound(`File ${normalized} not found in session`);
+    const file = session.filesByPath.get(normalized);
+    if (!file) {
+      throw notFound(`File ${normalized} not found in session`);
+    }
+
+    res.status(200).json(
+      FileContentResponseSchema.parse({ content: file.content, lineCount: file.lineCount }),
+    );
+  } catch (error) {
+    next(error);
   }
-
-  res.status(200).json(
-    FileContentResponseSchema.parse({ content: file.content, lineCount: file.lineCount }),
-  );
 });
 
-sessionsRouter.get("/:sessionId/pr-diff", (req: Request, res: Response) => {
-  const session = requireSession(req);
-  if (!session.pr) {
-    throw badRequest("No PR data in session");
-  }
+sessionsRouter.get("/:sessionId/pr-diff", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const session = await requireSession(req);
+    if (!session.pr) {
+      throw badRequest("No PR data in session");
+    }
 
-  const rawPath = typeof req.query.path === "string" ? req.query.path : "";
-  const normalized = normalizeRepoPath(rawPath);
+    const rawPath = typeof req.query.path === "string" ? req.query.path : "";
+    const normalized = normalizeRepoPath(rawPath);
 
-  let resolvedPath: string | null = null;
-  let diff: string | undefined;
+    let resolvedPath: string | null = null;
+    let diff: string | undefined;
 
-  if (Object.prototype.hasOwnProperty.call(session.pr.diffs, normalized)) {
-    resolvedPath = normalized;
-    diff = session.pr.diffs[normalized];
-  } else {
-    const lower = normalized.toLowerCase();
-    for (const [key, value] of Object.entries(session.pr.diffs)) {
-      if (key.toLowerCase() === lower) {
-        resolvedPath = key;
-        diff = value;
-        break;
+    if (Object.prototype.hasOwnProperty.call(session.pr.diffs, normalized)) {
+      resolvedPath = normalized;
+      diff = session.pr.diffs[normalized];
+    } else {
+      const lower = normalized.toLowerCase();
+      for (const [key, value] of Object.entries(session.pr.diffs)) {
+        if (key.toLowerCase() === lower) {
+          resolvedPath = key;
+          diff = value;
+          break;
+        }
       }
     }
-  }
 
-  if (resolvedPath === null || diff === undefined) {
-    throw notFound(`Diff for ${normalized} not found in PR #${session.pr.prNumber}`);
-  }
+    if (resolvedPath === null || diff === undefined) {
+      throw notFound(`Diff for ${normalized} not found in PR #${session.pr.prNumber}`);
+    }
 
-  res.status(200).json(PrDiffFileResponseSchema.parse({ path: resolvedPath, diff }));
+    res.status(200).json(PrDiffFileResponseSchema.parse({ path: resolvedPath, diff }));
+  } catch (error) {
+    next(error);
+  }
 });

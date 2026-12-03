@@ -13,9 +13,9 @@ import { sessionStore, type Session } from "../store/sessionStore.js";
 
 export const analysisRouter = Router();
 
-function requireSession(req: Request): Session {
+async function requireSession(req: Request): Promise<Session> {
   const sessionId = typeof req.params["sessionId"] === "string" ? req.params["sessionId"] : "";
-  const session = sessionStore.get(sessionId);
+  const session = await sessionStore.getAsync(sessionId);
   if (!session) {
     throw notFound(`Session ${sessionId} not found`);
   }
@@ -30,7 +30,7 @@ analysisRouter.post(
   "/:sessionId/architecture",
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const session = requireSession(req);
+      const session = await requireSession(req);
       const client = requireClient();
       const { architectureMap, usage } = await generateArchitectureMap(session, client);
       res.status(200).json({ architectureMap, usage });
@@ -45,7 +45,7 @@ analysisRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const body = ConnectionsRequestSchema.parse(req.body);
-      const session = requireSession(req);
+      const session = await requireSession(req);
       const client = requireClient();
       const { connection, usage } = await explainModuleConnection(
         session,
@@ -66,7 +66,7 @@ analysisRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const body = AskRequestSchema.parse(req.body);
-      const session = requireSession(req);
+      const session = await requireSession(req);
       const client = requireClient();
       const { answer, usage } = await answerImplementationQuery(
         session,
@@ -85,7 +85,7 @@ analysisRouter.post(
   "/:sessionId/pr-analysis",
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const session = requireSession(req);
+      const session = await requireSession(req);
       if (!session.pr) {
         throw badRequest("No PR data in session");
       }

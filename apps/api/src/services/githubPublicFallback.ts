@@ -13,7 +13,85 @@ const GIT_TIMEOUT_MS = 20_000;
 const GIT_MAX_BUFFER_BYTES = 4 * 1024 * 1024;
 const USER_AGENT = "repo-lens";
 
+/**
+ * Parse Git Smart HTTP `info/refs?service=git-upload-pack` pkt-line response
+ * into lines matching `git ls-remote --symref` output.
+ */
+export function parseSmartHttpUploadPackRefs(raw: string): string {
+  const out: string[] = [];
+  let pos = 0;
+
+  while (pos + 4 <= raw.length) {
+    const lenHex = raw.slice(pos, pos + 4);
+    const pktLen = Number.parseInt(lenHex, 16);
+    if (Number.isNaN(pktLen)) {
+      break;
+    }
+    if (pktLen === 0) {
+      pos += 4;
+      continue;
+    }
+    if (pktLen < 4 || pos + pktLen > raw.length) {
+      break;
+    }
+    const line = raw.slice(pos + 4, pos + pktLen).replace(/\r?\n$/, "");
+    pos += pktLen;
+
+    if (line.startsWith("#")) {
+      continue;
+    }
+
+    const nulIdx = line.indexOf("\0");
+    if (nulIdx !== -1) {
+      const headPart = line.slice(0, nulIdx);
+      const caps = line.slice(nulIdx + 1);
+      const symrefMatch = /\bsymref=HEAD:(refs\/heads\/\S+)/.exec(caps);
+      if (symrefMatch) {
+        out.push(`ref: ${symrefMatch[1]}\tHEAD`);
+      }
+      const refMatch = /^([0-9a-f]{40})\s+(\S+)$/i.exec(headPart);
+      if (refMatch) {
+        out.push(`${refMatch[1]}\t${refMatch[2]}`);
+      }
+      continue;
+    }
+
+    const refMatch = /^([0-9a-f]{40})\s+(\S+)$/i.exec(line);
+    if (refMatch) {
+      out.push(`${refMatch[1]}\t${refMatch[2]}`);
+    }
+  }
+
+  return out.join("\n");
+}
+
+async function fetchGitRefsOverHttps(
+  repoUrl: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<string> {
+  const response = await fetchImpl(
+    `${repoUrl}/info/refs?service=git-upload-pack`,
+    { headers: { "User-Agent": "git/2.40" } },
+  );
+  if (response.status === 404) {
+    throw new Error(`Repository not found: ${repoUrl}`);
+  }
+  if (response.status === 401 || response.status === 403) {
+    throw new Error(`Authentication failed (${response.status}): ${repoUrl}`);
+  }
+  if (!response.ok) {
+    throw new Error(`Git Smart HTTP request failed (${response.status})`);
+  }
+  const text = await response.text();
+  return parseSmartHttpUploadPackRefs(text);
+}
+
 function execGit(args: string[]): Promise<string> {
+  const repoUrl = args.find((arg) => arg.startsWith("https://"));
+  if (process.env.VERCEL === "1" && repoUrl) {
+    return fetchGitRefsOverHttps(repoUrl);
+  }
+
   return new Promise((resolve, reject) => {
     execFile(
       "git",
@@ -25,6 +103,11 @@ function execGit(args: string[]): Promise<string> {
       },
       (error, stdout, stderr) => {
         if (error) {
+          const errno = (error as NodeJS.ErrnoException).code;
+          if ((errno === "ENOENT" || /ENOENT|not recognized/i.test(error.message)) && repoUrl) {
+            void fetchGitRefsOverHttps(repoUrl).then(resolve, reject);
+            return;
+          }
           const detail = [stderr, error.message].filter(Boolean).join(" ").trim();
           reject(new Error(detail || "git command failed"));
           return;
