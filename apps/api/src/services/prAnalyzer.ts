@@ -3,7 +3,7 @@ import {
   type ArchitectureNode,
   type PrAnalysis,
   type UsageMetrics,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { badRequest, upstream } from "./httpError.js";
 import { verifyCitations } from "./citationVerifier.js";
 import type { GeminiClient } from "./geminiClient.js";

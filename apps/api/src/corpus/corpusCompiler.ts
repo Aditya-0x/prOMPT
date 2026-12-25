@@ -1,4 +1,4 @@
-﻿import type { RepoFile } from "@repo-lens/shared";
+import type { RepoFile } from "../shared/schemas.js";
 import { stampFile } from "./lineStamp.js";
 
 export const DEFAULT_MAX_TOKENS = 850_000;

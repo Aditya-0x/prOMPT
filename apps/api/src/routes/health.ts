@@ -1,5 +1,5 @@
-﻿import { Router } from "express";
-import { HealthResponseSchema, type HealthResponse } from "@repo-lens/shared";
+import { Router } from "express";
+import { HealthResponseSchema, type HealthResponse } from "../shared/schemas.js";
 
 export const API_VERSION = "0.1.0";
 

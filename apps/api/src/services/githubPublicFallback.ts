@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import type { PrDiff } from "@repo-lens/shared";
+import type { PrDiff } from "../shared/schemas.js";
 import { badRequest, HttpError, notFound, upstream } from "./httpError.js";
 
 export interface GitRepoMetaFallback {

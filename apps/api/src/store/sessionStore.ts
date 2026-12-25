@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { BlobNotFoundError, get as blobGet, put as blobPut } from "@vercel/blob";
-import type { ArchitectureMap, PrDiff, RepoFile, RepoMetadata } from "@repo-lens/shared";
+import type { ArchitectureMap, PrDiff, RepoFile, RepoMetadata } from "../shared/schemas.js";
 
 export interface Session {
   sessionId: string;

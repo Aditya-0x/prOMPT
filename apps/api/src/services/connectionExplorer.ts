@@ -1,8 +1,8 @@
-﻿import {
+import {
   ConnectionExplanationSchema,
   type ConnectionExplanation,
   type UsageMetrics,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { upstream } from "./httpError.js";
 import { verifyCitations } from "./citationVerifier.js";
 import type { GeminiClient } from "./geminiClient.js";

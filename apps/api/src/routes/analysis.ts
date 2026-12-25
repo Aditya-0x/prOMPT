@@ -2,7 +2,7 @@ import { Router, type NextFunction, type Request, type Response } from "express"
 import {
   ConnectionsRequestSchema,
   AskRequestSchema,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { notFound, badRequest } from "../services/httpError.js";
 import { geminiClientFromEnv, type GeminiClient } from "../services/geminiClient.js";
 import { generateArchitectureMap } from "../services/architectureAnalyzer.js";

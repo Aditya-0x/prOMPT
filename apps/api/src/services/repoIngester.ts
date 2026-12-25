@@ -7,7 +7,7 @@ import type {
   PrDiff,
   RepoFile,
   RepoMetadata,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { badRequest, HttpError, notFound, upstream } from "./httpError.js";
 import { githubFetch, type GitHubClientConfig } from "./githubClient.js";
 import { fetchPrData } from "./prFetcher.js";

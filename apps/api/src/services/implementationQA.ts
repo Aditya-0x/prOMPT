@@ -3,7 +3,7 @@ import {
   type ImplementQueryResponse,
   type ConversationTurn,
   type UsageMetrics,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { upstream } from "./httpError.js";
 import { verifyCitations } from "./citationVerifier.js";
 import { formatPrDiff } from "./prAnalyzer.js";

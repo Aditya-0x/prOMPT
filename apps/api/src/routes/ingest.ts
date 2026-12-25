@@ -4,7 +4,7 @@ import {
   type IngestResponse,
   type IngestSseErrorEvent,
   type IngestSseStageEvent,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { parseGitHubUrl } from "../services/githubUrlParser.js";
 import { ingestRepository, type IngestionResult } from "../services/repoIngester.js";
 import { gitHubConfigFromEnv } from "../services/githubClient.js";

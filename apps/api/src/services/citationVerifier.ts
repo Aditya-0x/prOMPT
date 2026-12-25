@@ -1,4 +1,4 @@
-﻿import type { Citation, RepoFile } from "@repo-lens/shared";
+import type { Citation, RepoFile } from "../shared/schemas.js";
 
 export type FileLookup = Map<string, RepoFile>;
 

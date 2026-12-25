@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import type { ZodError, ZodSchema } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { badRequest, upstream } from "./httpError.js";
-import type { ConversationTurn, UsageMetrics } from "@repo-lens/shared";
+import type { ConversationTurn, UsageMetrics } from "../shared/schemas.js";
 import type { Session } from "../store/sessionStore.js";
 
 export const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";

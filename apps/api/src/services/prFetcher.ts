@@ -1,4 +1,4 @@
-import type { PrDiff } from "@repo-lens/shared";
+import type { PrDiff } from "../shared/schemas.js";
 import { githubFetch, type GitHubClientConfig } from "./githubClient.js";
 import { HttpError } from "./httpError.js";
 import { fetchPrDataViaPublicGit, splitDiff } from "./githubPublicFallback.js";

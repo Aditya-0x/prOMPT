@@ -2,7 +2,7 @@ import { Router, type NextFunction, type Request, type Response } from "express"
 import {
   FileContentResponseSchema,
   PrDiffFileResponseSchema,
-} from "@repo-lens/shared";
+} from "../shared/schemas.js";
 import { badRequest, notFound } from "../services/httpError.js";
 import { sessionStore, type Session } from "../store/sessionStore.js";
 
