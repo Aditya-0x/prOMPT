@@ -4,7 +4,7 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "dist/index.js",
+      "entrypoint": "src/index.ts",
       "buildCommand": "npm --prefix ../.. run build --workspace=@repo-lens/shared && npm run build"
     },
     "web": {
