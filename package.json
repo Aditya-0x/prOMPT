@@ -4,13 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "workspaces": [
-    "apps/web",
+    "packages/shared",
     "apps/api",
-    "packages/shared"
+    "apps/web"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/web\"",
-    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run build --workspace=@repo-lens/shared && concurrently \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/web\"",
+    "build": "npm run build --workspace=@repo-lens/shared && npm run build --workspace=@repo-lens/api && npm run build --workspace=@repo-lens/web",
     "typecheck": "tsc --noEmit --project packages/shared && tsc --noEmit --project apps/api && tsc --noEmit --project apps/web",
     "test": "npm test --workspaces --if-present"
   },

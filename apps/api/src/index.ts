@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 import { createApp, resolvePort } from "./app.js";
 
 function loadWorkspaceEnv(): void {
+  if (process.env.VERCEL || typeof process.loadEnvFile !== "function") {
+    return;
+  }
   const currentDir = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
     path.resolve(currentDir, "../../../.env"),
@@ -11,7 +14,11 @@ function loadWorkspaceEnv(): void {
   ];
   for (const envPath of candidates) {
     if (existsSync(envPath)) {
-      process.loadEnvFile(envPath);
+      try {
+        process.loadEnvFile(envPath);
+      } catch {
+        // Ignore unreadable local .env files
+      }
       break;
     }
   }

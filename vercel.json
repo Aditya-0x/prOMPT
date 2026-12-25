@@ -3,11 +3,14 @@
   "services": {
     "api": {
       "root": "apps/api",
-      "framework": "express"
+      "framework": "express",
+      "entrypoint": "dist/index.js",
+      "buildCommand": "npm --prefix ../.. run build --workspace=@repo-lens/shared && npm run build"
     },
     "web": {
       "root": "apps/web",
       "framework": "vite",
+      "buildCommand": "npm --prefix ../.. run build --workspace=@repo-lens/shared && npm run build",
       "rewrites": [
         { "source": "/(.*)", "destination": "/index.html" }
       ]
