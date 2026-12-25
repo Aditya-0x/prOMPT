@@ -24,3 +24,5 @@ export function resolvePort(env: { PORT?: string | undefined }): number {
   }
   return 4000;
 }
+
+export default createApp();
