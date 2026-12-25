@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import type { ZodError, ZodSchema } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { badRequest, upstream } from "./httpError.js";
@@ -6,6 +6,38 @@ import type { ConversationTurn, UsageMetrics } from "../shared/schemas.js";
 import type { Session } from "../store/sessionStore.js";
 
 export const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+
+export const DEFAULT_GEMINI_THINKING_LEVEL: ThinkingLevel = ThinkingLevel.LOW;
+
+const GEMINI_4_MODEL_RE = /^gemini-4-/i;
+
+/**
+ * Resolve the configured thinking level for models that accept
+ * `thinkingConfig.thinkingLevel`. Defaults to `ThinkingLevel.LOW` because
+ * `gemini-4-hydrogen` defaults to `HIGH`, which can exceed serverless timeouts
+ * on large codebases.
+ */
+export function resolveThinkingLevel(requested?: string): ThinkingLevel {
+  const normalized = requested?.trim().toLowerCase();
+  if (!normalized) {
+    return DEFAULT_GEMINI_THINKING_LEVEL;
+  }
+  switch (normalized) {
+    case "minimal":
+      return ThinkingLevel.MINIMAL;
+    case "low":
+      return ThinkingLevel.LOW;
+    case "medium":
+      return ThinkingLevel.MEDIUM;
+    case "high":
+      return ThinkingLevel.HIGH;
+    default:
+      console.warn(
+        `[RepoLens] Unknown GEMINI_THINKING_LEVEL "${requested}"; falling back to "${DEFAULT_GEMINI_THINKING_LEVEL}".`,
+      );
+      return DEFAULT_GEMINI_THINKING_LEVEL;
+  }
+}
 
 const DEPRECATED_GEMINI_MODEL_RE =
   /^gemini-(?:1\.5|2\.0|2\.5)-|^gemini-4-argon$/i;
@@ -114,6 +146,7 @@ export type GenerateContentFn = (params: {
     systemInstruction: string;
     responseMimeType: string;
     responseJsonSchema: Record<string, unknown>;
+    thinkingConfig?: { thinkingLevel: ThinkingLevel };
   };
 }) => Promise<{ text?: string; usageMetadata?: unknown }>;
 
@@ -133,6 +166,7 @@ const overloadedUntilByModel = new Map<string, number>();
 export interface GeminiClientOptions {
   fallbackModels?: readonly string[];
   retryDelaysMs?: readonly number[];
+  thinkingLevel?: ThinkingLevel;
 }
 
 function orderCandidatesByCooldown(candidates: readonly string[]): string[] {
@@ -170,6 +204,7 @@ export function createGeminiClient(
 ): GeminiClient {
   const rawCandidates = [model, ...(options.fallbackModels ?? [])];
   const retryDelays = options.retryDelaysMs ?? TRANSIENT_RETRY_DELAYS_MS;
+  const thinkingLevel = options.thinkingLevel ?? DEFAULT_GEMINI_THINKING_LEVEL;
 
   return {
     model,
@@ -197,14 +232,29 @@ export function createGeminiClient(
           const activeModel = candidates[idx];
           for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
             try {
+              const config: {
+                systemInstruction: string;
+                responseMimeType: string;
+                responseJsonSchema: Record<string, unknown>;
+                thinkingConfig?: { thinkingLevel: ThinkingLevel };
+              } = {
+                systemInstruction: prefix.systemInstruction,
+                responseMimeType: "application/json",
+                responseJsonSchema: responseSchema,
+              };
+              if (GEMINI_4_MODEL_RE.test(activeModel)) {
+                // Gemini 4 models reject MINIMAL; clamp to LOW.
+                config.thinkingConfig = {
+                  thinkingLevel:
+                    thinkingLevel === ThinkingLevel.MINIMAL
+                      ? ThinkingLevel.LOW
+                      : thinkingLevel,
+                };
+              }
               return await generateContent({
                 model: activeModel,
                 contents,
-                config: {
-                  systemInstruction: prefix.systemInstruction,
-                  responseMimeType: "application/json",
-                  responseJsonSchema: responseSchema,
-                },
+                config,
               });
             } catch (cause) {
               if (!isTransientOverloadError(cause)) {
@@ -297,11 +347,15 @@ export function geminiClientFromEnv(env: NodeJS.ProcessEnv): GeminiClient {
     throw badRequest("GEMINI_API_KEY is not configured");
   }
   const model = resolveGeminiModel(env.GEMINI_MODEL);
+  const thinkingLevel = resolveThinkingLevel(env.GEMINI_THINKING_LEVEL);
   const ai = new GoogleGenAI({ apiKey });
 
   return createGeminiClient(
     model,
     (params) => ai.models.generateContent(params),
-    { fallbackModels: DEFAULT_FALLBACK_MODELS.filter((m) => m !== model) },
+    {
+      fallbackModels: DEFAULT_FALLBACK_MODELS.filter((m) => m !== model),
+      thinkingLevel,
+    },
   );
 }

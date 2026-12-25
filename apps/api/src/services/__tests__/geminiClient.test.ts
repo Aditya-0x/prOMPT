@@ -1,3 +1,4 @@
+import { ThinkingLevel } from "@google/genai";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { ArchitectureMapSchema } from "@repo-lens/shared";
@@ -5,7 +6,9 @@ import {
   buildStablePrefix,
   createGeminiClient,
   DEFAULT_GEMINI_MODEL,
+  DEFAULT_GEMINI_THINKING_LEVEL,
   resolveGeminiModel,
+  resolveThinkingLevel,
   toResponseSchema,
 } from "../geminiClient.js";
 import type { Session } from "../../store/sessionStore.js";
@@ -143,6 +146,37 @@ describe("createGeminiClient schema validation retry", () => {
     const sentConfig = generateContent.mock.calls[0]?.[0]?.config;
     expect(sentConfig.responseJsonSchema).toEqual(toResponseSchema(DemoSchema));
     expect("responseSchema" in sentConfig).toBe(false);
+    expect(sentConfig.thinkingConfig).toEqual({
+      thinkingLevel: DEFAULT_GEMINI_THINKING_LEVEL,
+    });
+  });
+
+  it("applies thinkingConfig only to Gemini 4 models and clamps MINIMAL to LOW", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(DEFAULT_GEMINI_THINKING_LEVEL).toBe(ThinkingLevel.LOW);
+    expect(resolveThinkingLevel(undefined)).toBe(ThinkingLevel.LOW);
+    expect(resolveThinkingLevel("MEDIUM")).toBe(ThinkingLevel.MEDIUM);
+    expect(resolveThinkingLevel("high")).toBe(ThinkingLevel.HIGH);
+    expect(resolveThinkingLevel("invalid")).toBe(ThinkingLevel.LOW);
+    warnSpy.mockRestore();
+
+    const session = makeSession("=== FILE: src/a.ts (1 lines) ===\nL0001: export const x = 1;");
+    const generateContent = vi.fn().mockResolvedValue({
+      text: JSON.stringify({ answer: "Ok", count: 1 }),
+      usageMetadata: { promptTokenCount: 10, cachedContentTokenCount: 0, candidatesTokenCount: 5 },
+    });
+
+    const clampedClient = createGeminiClient("gemini-4-hydrogen", generateContent, {
+      thinkingLevel: ThinkingLevel.MINIMAL,
+    });
+    await clampedClient.generateStructured({ session, userTurn: "x", schema: DemoSchema });
+    expect(generateContent.mock.calls[0]?.[0]?.config.thinkingConfig).toEqual({
+      thinkingLevel: ThinkingLevel.LOW,
+    });
+
+    const legacyClient = createGeminiClient("gemini-3.5-flash-lite", generateContent);
+    await legacyClient.generateStructured({ session, userTurn: "x", schema: DemoSchema });
+    expect(generateContent.mock.calls[1]?.[0]?.config.thinkingConfig).toBeUndefined();
   });
 
   it("retries transient 503 overload errors and resolves deprecated models safely", async () => {
