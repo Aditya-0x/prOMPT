@@ -1,4 +1,4 @@
-﻿import express from "express";
+import express from "express";
 import { healthRouter } from "./routes/health.js";
 import { ingestRouter } from "./routes/ingest.js";
 import { sessionsRouter } from "./routes/sessions.js";

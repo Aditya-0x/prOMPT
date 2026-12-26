@@ -118,15 +118,21 @@ function asUsage(usage: unknown): UsageMetrics {
   };
 }
 
+const responseSchemaCache = new WeakMap<ZodSchema, Record<string, unknown>>();
+
 /**
  * Convert a Zod schema to an inlined JSON Schema (no `$ref` pointers) for
- * Gemini's `responseJsonSchema` configuration field.
+ * Gemini's `responseJsonSchema` configuration field, memoized per schema object.
  */
 export function toResponseSchema(schema: ZodSchema): Record<string, unknown> {
-  return zodToJsonSchema(schema, {
+  const cached = responseSchemaCache.get(schema);
+  if (cached) return cached;
+  const converted = zodToJsonSchema(schema, {
     target: "jsonSchema7",
     $refStrategy: "none",
   }) as Record<string, unknown>;
+  responseSchemaCache.set(schema, converted);
+  return converted;
 }
 
 export interface GeminiClient {
@@ -251,11 +257,18 @@ export function createGeminiClient(
                       : thinkingLevel,
                 };
               }
-              return await generateContent({
+              const startedAt = Date.now();
+              const response = await generateContent({
                 model: activeModel,
                 contents,
                 config,
               });
+              const elapsedMs = Date.now() - startedAt;
+              const u = asUsage(response.usageMetadata);
+              console.info(
+                `[RepoLens] gemini ok model=${activeModel} ms=${elapsedMs} prompt=${u.promptTokenCount} cached=${u.cachedContentTokenCount} out=${u.candidatesTokenCount}`,
+              );
+              return response;
             } catch (cause) {
               if (!isTransientOverloadError(cause)) {
                 throw upstream(
@@ -311,6 +324,7 @@ export function createGeminiClient(
       if (firstResult.ok) {
         return { json: firstResult.data, usage: asUsage(firstResponse.usageMetadata) };
       }
+      console.warn(`[RepoLens] gemini schema retry: ${firstResult.feedback}`);
 
       // Retry once with explicit schema-error feedback appended after the cached prefix.
       const retryContents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> = [
